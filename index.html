@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendEase | Student Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#home">
+        <span class="brand-icon">✓</span> AttendEase
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <nav id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#students">Students</a>
+        <a href="#attendance">Attendance</a>
+        <a href="#reports">Reports</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- HOME SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-copy">
+        <span class="eyebrow">STUDENT ATTENDANCE MANAGEMENT</span>
+
+        <h1>Attendance made<br>
+            <span>simple.</span>
+        </h1>
+
+        <p>
+            Keep student attendance organised with a clean,
+            simple dashboard. View students, mark attendance
+            and review class summaries.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn primary" href="#attendance">
+                Mark Attendance →
+            </a>
+
+            <a class="btn secondary" href="#students">
+                View Students
+            </a>
+        </div>
+
+        <small>
+            Developed by Chandrani Dutta | ENG25AD0242
+        </small>
+    </div>
+
+    <div class="hero-card">
+
+        <div class="card-top">
+            <span>Today's Overview</span>
+            <span>● Demo</span>
+        </div>
+
+        <div class="big-number" id="heroPresent">0</div>
+
+        <p>Students present today</p>
+
+        <div class="mini-stats">
+
+            <div>
+                <b id="heroAbsent">0</b>
+                <span>Absent</span>
+            </div>
+
+            <div>
+                <b id="heroTotal">8</b>
+                <span>Total Students</span>
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <span id="heroProgress"></span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section class="section dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">YOUR WORKSPACE</span>
+            <h2>Dashboard Overview</h2>
+        </div>
+
+        <span class="date-pill" id="todayDate"></span>
+    </div>
+
+    <div class="stats-grid">
+
+        <article class="stat-card">
+            <div class="stat-icon mint">♙</div>
+            <span>Total Students</span>
+            <strong id="totalCount">8</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <span>Present Today</span>
+            <strong id="presentCount">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon peach">×</div>
+            <span>Absent Today</span>
+            <strong id="absentCount">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon blue">%</div>
+            <span>Attendance Rate</span>
+            <strong id="rateCount">0%</strong>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- STUDENTS -->
+
+<section class="section" id="students">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">CLASS DIRECTORY</span>
+            <h2>Student Details</h2>
+            <p class="muted">View registered student information.</p>
+        </div>
+
+        <input
+            class="search"
+            id="studentSearch"
+            type="search"
+            placeholder="Search students..."
+        >
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Today's Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ATTENDANCE -->
+
+<section class="section attendance-section" id="attendance">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">DAILY RECORD</span>
+            <h2>Mark Attendance</h2>
+            <p class="muted">
+                Choose a date and mark each student present or absent.
+            </p>
+        </div>
+
+        <input
+            type="date"
+            class="date-input"
+            id="attendanceDate"
+        >
+
+    </div>
+
+    <form id="attendanceForm">
+
+        <div class="attendance-list" id="attendanceList"></div>
+
+        <div class="form-footer">
+
+            <span id="formMessage">
+                Select attendance for all students.
+            </span>
+
+            <button class="btn primary" type="submit">
+                Save Attendance →
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- REPORTS -->
+
+<section class="section" id="reports">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">ATTENDANCE SUMMARY</span>
+            <h2>Recent Records</h2>
+            <p class="muted">
+                View your saved attendance records.
+            </p>
+        </div>
+
+        <button class="btn secondary" id="downloadCsv">
+            Download CSV ↓
+        </button>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                    <th>Attendance Rate</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportTable"></tbody>
+
+        </table>
+
+    </div>
+
+    <p class="note">
+        Records are stored locally in your browser.
+    </p>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section info-grid" id="about">
+
+    <article class="info-card">
+
+        <span class="eyebrow">ABOUT THE PROJECT</span>
+
+        <h2>One simple place for attendance.</h2>
+
+        <p>
+            AttendEase is a student attendance management
+            website designed to make attendance tracking
+            easier and more organised.
+        </p>
+
+        <p>
+            It brings student information, attendance marking
+            and attendance summaries together in one interface.
+        </p>
+
+        <p>Built using HTML5, CSS3 and JavaScript.</p>
+
+    </article>
+
+
+    <article class="info-card" id="contact">
+
+        <span class="eyebrow">PROJECT DETAILS</span>
+
+        <h3>Developed By</h3>
+
+        <h2>Chandrani Dutta</h2>
+
+        <p>USN: ENG25AD0242</p>
+
+        <p>Student Attendance Management System</p>
+
+    </article>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <a class="brand" href="#home">
+        <span class="brand-icon">✓</span>
+        AttendEase
+    </a>
+
+    <span>© 2026 AttendEase</span>
+
+    <a href="#home">Back to Top ↑</a>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
